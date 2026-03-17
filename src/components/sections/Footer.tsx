@@ -1,4 +1,4 @@
-import { Instagram, MessageCircle, MapPin } from 'lucide-react'
+import { Instagram, MessageCircle } from 'lucide-react'
 
 const links = {
   plans:    ['Keto Plan', 'PCOS Plan', 'Protein Plan', 'Custom Plan'],

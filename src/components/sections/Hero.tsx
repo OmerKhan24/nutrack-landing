@@ -39,15 +39,6 @@ export default function Hero() {
   const { scrollY } = useScroll()
   const overlayOpacity = useTransform(scrollY, [0, 300], [1, 0])
 
-  // Canvas fade: once ALL frames are done (last 80px of container),
-  // the canvas fades to the section background so there's zero hard cut
-  const canvasOpacity = useTransform(
-    scrollY,
-    // These values get recalculated after mount — see useEffect below
-    [0, 1],
-    [1, 1],
-  )
-
   useEffect(() => {
     const canvas = canvasRef.current
     const container = containerRef.current

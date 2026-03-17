@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+  <!-- Circle background -->
+  <circle cx="50" cy="50" r="50" fill="#1C3A2A"/>
+
+  <!-- Leaf / plant icon centered above text -->
+  <!-- Stem -->
+  <line x1="50" y1="44" x2="50" y2="34" stroke="#4CAF7D" stroke-width="1.8" stroke-linecap="round"/>
+  <!-- Left leaf -->
+  <path d="M50 40 C44 36 38 37 38 42 C38 47 44 47 50 44" fill="#4CAF7D"/>
+  <!-- Right leaf -->
+  <path d="M50 38 C56 33 63 34 63 39 C63 44 56 44 50 40" fill="#6FCF97"/>
+
+  <!-- "Nu" wordmark -->
+  <text
+    x="50"
+    y="72"
+    text-anchor="middle"
+    font-family="Georgia, 'Times New Roman', serif"
+    font-size="26"
+    font-weight="700"
+    fill="#FFFFFF"
+    letter-spacing="1"
+  >Nu</text>
+</svg>

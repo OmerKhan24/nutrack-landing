@@ -1,73 +1,24 @@
-# React + TypeScript + Vite
+# NuTrack Horizon (redesign preview)
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A brand-new design of the NuTrack site. It does **not** touch `nutrack-landing/`, `nutrack-api/` or any existing file.
 
-Currently, two official plugins are available:
+    npm install
+    npm run dev        # http://localhost:5180  (mock mode: forms work without the backend)
+    npm run build      # outputs dist/
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## Pages
+- `/` home: 3D hero (three.js), marquee, plans, scroll-scrubbed "box opens" story, bento, calculator, reviews, FAQ, CTA
+- `/signup` redesigned form: same 17 fields and same `/leads` payload, per-field validation, 4 steps, draft saved in sessionStorage
+- `/contact`, `/login` (posts to `/auth/login`)
+- **Placeholders to overwrite later:** `/cart`, `/account`, `/blogs`, `/privacy`, `/terms`, `/refund`
 
-## React Compiler
+## Change the brand / look
+- Name, contacts, cities, plan copy: `src/lib/config.ts` (one place)
+- Colours, type, spacing: the `:root` block at the top of `src/styles/global.css`
+- Logo mark: `src/components/Brand.tsx` (SVG, swap for the real logo any time)
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
-
-## Expanding the ESLint configuration
-
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
-
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
-
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-```
-
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
-
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
-
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-```
+## Wiring to the backend later
+- `src/lib/api.ts` keeps the live `/api` contract (`/cities`, `/settings/pricing`, `/leads`, `/auth/login`).
+- Delete `.env.development` (or set `VITE_USE_MOCK=false`) to hit the real API through the Vite proxy.
+- Port the full pixel helper into `src/lib/pixel.ts`.
+- To ship: build here, then copy `dist/` into `nutrack-api/public` the way `build-deploy.ps1` does for the old landing.
